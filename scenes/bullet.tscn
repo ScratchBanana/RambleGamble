@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://om2gdlhso2mw"]
+
+[ext_resource type="Texture2D" uid="uid://dn86aeqkq5usd" path="res://icon.svg" id="1_mkf8s"]
+[ext_resource type="Script" uid="uid://cpr56cdhhsl24" path="res://scripts/bullet.gd" id="1_y25gk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
+
+[node name="bullet" type="CharacterBody2D" unique_id=863999764]
+collision_layer = 4
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_y25gk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1988207353]
+scale = Vector2(0.140625, 0.140625)
+texture = ExtResource("1_mkf8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=379908095]
+shape = SubResource("RectangleShape2D_4s6jo")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=580649637]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
