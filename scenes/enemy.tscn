@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bgyeu4l642ej4"]
+
+[ext_resource type="Script" uid="uid://c6xa81yosg61d" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://b0mbuu7jiutu6" path="res://art/sprites/Poker-Chip-Bug-Enemy.png" id="2_md0e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
+size = Vector2(126, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y53tw"]
+size = Vector2(130, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rm2iy"]
+size = Vector2(126, 44)
+
+[node name="enemy" type="CharacterBody2D" unique_id=1750530679]
+collision_layer = 0
+script = ExtResource("1_md0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1302705522]
+texture = ExtResource("2_md0e3")
+hframes = 4
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1555930947]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1212589954]
+shape = SubResource("RectangleShape2D_4s6jo")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=790801234]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1620125280]
+shape = SubResource("RectangleShape2D_y53tw")
+
+[node name="enemy_collider" type="CollisionShape2D" parent="." unique_id=855688658]
+shape = SubResource("RectangleShape2D_rm2iy")
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]

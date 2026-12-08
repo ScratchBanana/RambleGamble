@@ -4,11 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://cmsfe861mbqrp" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://dn86aeqkq5usd" path="res://icon.svg" id="2_rwgxs"]
 [ext_resource type="Script" uid="uid://ctesjeyhergpu" path="res://scripts/bullet_pool.gd" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://bgyeu4l642ej4" path="res://scenes/enemy.tscn" id="5_71j4m"]
+[ext_resource type="Script" uid="uid://c86x5ygb7cvvt" path="res://scripts/enemy_pool.gd" id="5_qfnet"]
+[ext_resource type="Texture2D" uid="uid://btu8vpcpwt3bc" path="res://art/sprites/Dealer's-Hands.png" id="7_i7141"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
 size = Vector2(1254, 48)
 
 [node name="world" type="Node2D" unique_id=1848787570]
+y_sort_enabled = true
 script = ExtResource("1_4wyf3")
 
 [node name="wall" type="StaticBody2D" parent="." unique_id=1659800442]
@@ -57,7 +61,14 @@ shape = SubResource("RectangleShape2D_4s6jo")
 position = Vector2(-6.1035156e-05, -7.6293945e-06)
 
 [node name="bullet_pool" type="Node2D" parent="." unique_id=1361881472]
+y_sort_enabled = true
+position = Vector2(-996, 147)
 script = ExtResource("4_k0juu")
+
+[node name="enemy_pool" type="Node2D" parent="." unique_id=46284121]
+y_sort_enabled = true
+position = Vector2(-994, 246)
+script = ExtResource("5_qfnet")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2139512326]
 
@@ -88,3 +99,21 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "CHIPS:"
+
+[node name="enemy" parent="." unique_id=1750530679 instance=ExtResource("5_71j4m")]
+position = Vector2(229, -46)
+
+[node name="hand1" type="Node2D" parent="." unique_id=528256531]
+position = Vector2(-353, -316)
+
+[node name="Sprite2D" type="Sprite2D" parent="hand1" unique_id=1866745190]
+texture = ExtResource("7_i7141")
+hframes = 4
+
+[node name="hand2" type="Node2D" parent="." unique_id=803057120]
+position = Vector2(353, -316)
+
+[node name="Sprite2D" type="Sprite2D" parent="hand2" unique_id=1533354973]
+texture = ExtResource("7_i7141")
+flip_h = true
+hframes = 4

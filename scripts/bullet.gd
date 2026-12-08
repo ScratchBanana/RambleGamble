@@ -1,12 +1,18 @@
-extends CharacterBody2D
+class_name Bullet extends CharacterBody2D
 
 @onready var on_screen_notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 var active = false
+var dmg: float = 0.0
 
-func shoot(pos: Vector2, vel: float, dir: Vector2):
-	self.position = pos
+func shoot(pos: Vector2, vel: float, dir: Vector2, damage):
+	self.global_position = pos
 	self.velocity = dir.normalized() * vel
+	self.dmg = damage
+	set_physics_process(true)
 	set_active(true)
+
+func get_dmg() -> float:
+	return dmg
 
 func set_active(value: bool):
 	active = value
