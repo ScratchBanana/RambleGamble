@@ -24,12 +24,12 @@ func spawn(pos: Vector2, type: int):
 	pool[0].show()
 	pool.remove_at(0)
 
-func recycle_enemy(enemy: CharacterBody2D):
-	pool.append(enemy)
-	enemy.hide()
-	enemy.global_position = self.global_position
-	enemy.set_active(false)
+func recycle_enemy(e: CharacterBody2D):
+	pool.append(e)
+	e.hide()
+	e.global_position = self.global_position
+	e.set_active(false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

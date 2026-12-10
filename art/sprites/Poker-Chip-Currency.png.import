@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0mbuu7jiutu6"
-path="res://.godot/imported/Poker-Chip-Bug-Enemy.png-d499243d0e8b07e4ca90ee3d5e301673.ctex"
+uid="uid://bouiwh66wmeek"
+path="res://.godot/imported/Poker-Chip-Currency.png-c9200ca03f63ce898dcb64e32768b608.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/Poker-Chip-Bug-Enemy.png"
-dest_files=["res://.godot/imported/Poker-Chip-Bug-Enemy.png-d499243d0e8b07e4ca90ee3d5e301673.ctex"]
+source_file="res://art/sprites/Poker-Chip-Currency.png"
+dest_files=["res://.godot/imported/Poker-Chip-Currency.png-c9200ca03f63ce898dcb64e32768b608.ctex"]
 
 [params]
 

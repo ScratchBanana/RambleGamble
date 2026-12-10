@@ -2,60 +2,19 @@
 
 [ext_resource type="Script" uid="uid://cnyh6nh2jh31m" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://cmsfe861mbqrp" path="res://scenes/player.tscn" id="1_nnsk1"]
-[ext_resource type="Texture2D" uid="uid://dn86aeqkq5usd" path="res://icon.svg" id="2_rwgxs"]
 [ext_resource type="Script" uid="uid://ctesjeyhergpu" path="res://scripts/bullet_pool.gd" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://bgyeu4l642ej4" path="res://scenes/enemy.tscn" id="5_71j4m"]
 [ext_resource type="Script" uid="uid://c86x5ygb7cvvt" path="res://scripts/enemy_pool.gd" id="5_qfnet"]
 [ext_resource type="Texture2D" uid="uid://btu8vpcpwt3bc" path="res://art/sprites/Dealer's-Hands.png" id="7_i7141"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s6jo"]
-size = Vector2(1254, 48)
+[ext_resource type="Script" uid="uid://y70nnbarpmyt" path="res://scripts/audio_manager.gd" id="8_4mrxx"]
 
 [node name="world" type="Node2D" unique_id=1848787570]
 y_sort_enabled = true
 script = ExtResource("1_4wyf3")
 
-[node name="wall" type="StaticBody2D" parent="." unique_id=1659800442]
-position = Vector2(0, 306)
-
-[node name="Sprite2D" type="Sprite2D" parent="wall" unique_id=281568179]
-scale = Vector2(9.796875, 0.375)
-texture = ExtResource("2_rwgxs")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="wall" unique_id=1294383487]
-shape = SubResource("RectangleShape2D_4s6jo")
-
-[node name="wall2" type="StaticBody2D" parent="." unique_id=875894964]
-position = Vector2(0, -331)
-
-[node name="Sprite2D" type="Sprite2D" parent="wall2" unique_id=7834566]
-scale = Vector2(9.796875, 0.375)
-texture = ExtResource("2_rwgxs")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="wall2" unique_id=506602435]
-shape = SubResource("RectangleShape2D_4s6jo")
-
-[node name="wall3" type="StaticBody2D" parent="." unique_id=2105999937]
-position = Vector2(-590, -105.99997)
-rotation = -1.5664034
-
-[node name="Sprite2D" type="Sprite2D" parent="wall3" unique_id=1240770003]
-scale = Vector2(9.796875, 0.375)
-texture = ExtResource("2_rwgxs")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="wall3" unique_id=697655821]
-shape = SubResource("RectangleShape2D_4s6jo")
-
-[node name="wall4" type="StaticBody2D" parent="." unique_id=1472976613]
-position = Vector2(583, -97)
-rotation = -1.5664034
-
-[node name="Sprite2D" type="Sprite2D" parent="wall4" unique_id=1838755348]
-scale = Vector2(9.796875, 0.375)
-texture = ExtResource("2_rwgxs")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="wall4" unique_id=1725660470]
-shape = SubResource("RectangleShape2D_4s6jo")
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1374904409]
+z_index = -1
+scale = Vector2(2, 2)
 
 [node name="player" parent="." unique_id=1543096276 instance=ExtResource("1_nnsk1")]
 position = Vector2(-6.1035156e-05, -7.6293945e-06)
@@ -70,9 +29,9 @@ y_sort_enabled = true
 position = Vector2(-994, 246)
 script = ExtResource("5_qfnet")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2139512326]
+[node name="player_UI" type="CanvasLayer" parent="." unique_id=2139512326]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=2133054160]
+[node name="Control" type="Control" parent="player_UI" unique_id=2133054160]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,7 +40,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=294127378]
+[node name="MarginContainer" type="MarginContainer" parent="player_UI/Control" unique_id=294127378]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,7 +52,7 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer" unique_id=318149762]
+[node name="Label" type="Label" parent="player_UI/Control/MarginContainer" unique_id=318149762]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -117,3 +76,6 @@ position = Vector2(353, -316)
 texture = ExtResource("7_i7141")
 flip_h = true
 hframes = 4
+
+[node name="audio_manager" type="Node" parent="." unique_id=1212173555]
+script = ExtResource("8_4mrxx")

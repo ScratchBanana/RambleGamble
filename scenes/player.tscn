@@ -16,23 +16,30 @@ script = ExtResource("1_g2els")
 
 [node name="shadow" type="Sprite2D" parent="." unique_id=1986480990]
 modulate = Color(0, 0, 0, 0.22745098)
-position = Vector2(0.2, 0)
-scale = Vector2(0.3, 0.1)
+position = Vector2(0.2, -1.5000002)
+scale = Vector2(0.3, 0.0703125)
 texture = ExtResource("1_3vyb7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=474432721]
-position = Vector2(0.2, -13.5)
+position = Vector2(0, -16)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_3vyb7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=224256626]
-position = Vector2(0.2, -13.5)
+position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_4s6jo")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=565446868]
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1982290219]
-position = Vector2(0.2, -13.5)
+position = Vector2(0, -16)
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=328178434]
 shape = SubResource("RectangleShape2D_y53tw")
+
+[node name="cooldown_timer" type="Timer" parent="." unique_id=1275737866]
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="timeout" from="cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

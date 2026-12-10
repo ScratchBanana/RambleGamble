@@ -18,10 +18,12 @@ config/icon="res://icon.svg"
 [autoload]
 
 MessageBus="*uid://t02v2vmp71cl"
+DialogueManager="*uid://db4hqq1aohrwg"
+GameData="*uid://ccv71xo7lh61m"
 
 [display]
 
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
 [input]

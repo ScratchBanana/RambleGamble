@@ -31,5 +31,5 @@ func recycle_bullet(bullet: CharacterBody2D):
 	bullet.set_active(false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

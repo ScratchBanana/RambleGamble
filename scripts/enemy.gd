@@ -1,10 +1,16 @@
-extends CharacterBody2D
+class_name Enemy extends CharacterBody2D
 
+const WADDLE_AMP = deg_to_rad(6.0)
+const WADDLE_FREQ = 10
 const SPEED = 600.0
 const ACCEL = 2.5
 const OFFSET_MAX = 75.0
 
+# animation variables
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var anims: AnimationPlayer = $anims
+var recovering: bool = false
+var tick = 0
 
 var health: float = 3.0
 var chips_amount: float = 10
@@ -25,13 +31,16 @@ var player: CharacterBody2D = null
 var old_dir: Vector2 = Vector2.ZERO
 
 func spawn(pos: Vector2, t: int, p: CharacterBody2D):
-	set_physics_process(true)
+	set_active(true)
+	chips_amount = GameData.enemy_drop_value
+	tick = 0
+	anims.play("run")
 	# type 0 is a chaser, tpe 1 is a runner
 	self.global_position = pos
-	var random_offset_dist = OFFSET_MAX * randf_range(0.0, 1.0)
-	target_offset = Vector2.ONE.rotated(deg_to_rad(randf_range(0.0, 360.0))).normalized() * random_offset_dist
 	type = types.values()[t]
 	if (type == types.CHASER):
+		var random_offset_dist = OFFSET_MAX * randf_range(0.0, 1.0)
+		target_offset = Vector2.ONE.rotated(deg_to_rad(randf_range(0.0, 360.0))).normalized() * random_offset_dist
 		player = p
 		velocity = Vector2.ZERO
 		old_dir = Vector2.ZERO
@@ -46,6 +55,13 @@ func _physics_process(delta: float) -> void:
 		else:
 			target_pos = player.global_position + target_offset
 		var dir = old_dir
+		# for animations
+		if (dir.x > 0):
+			sprite.flip_h = true
+		else:
+			sprite.flip_h = false
+		
+		# they can't see you when you jump
 		if (player.get_grounded()):
 			dir = (target_pos - self.global_position).normalized()
 		velocity.x = lerp(velocity.x, dir.x * SPEED, ACCEL * delta)
@@ -55,6 +71,10 @@ func _physics_process(delta: float) -> void:
 		# runner logic!
 		pass
 	move_and_slide()
+	
+	if (!recovering):
+		tick += delta
+		sprite.rotation = 0.0 + WADDLE_AMP * sin(WADDLE_FREQ * tick)
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	if (body is Bullet):
@@ -66,10 +86,18 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 			velocity += body.velocity
 		if (health <= 0):
 			MessageBus.emit_signal("reallocate_enemy", self)
-			MessageBus.emit_signal("collect_chips", chips_amount)
+			MessageBus.emit_signal("collect_chips", chips_amount * 2)
+			anims.stop()
 			return
-		MessageBus.emit_signal("collect_chips", chips_amount / 2)
+		MessageBus.emit_signal("collect_chips", chips_amount)
 
 func sprite_flash() -> void:
-	var tween: Tween = get_tree().create_tween()
+	recovering = true
+	var tween: Tween = get_tree().create_tween().set_parallel(true)
+	MessageBus.emit_signal("play_sfx", "enemy_hit")
 	tween.tween_property(sprite, "modulate:v", 1, 0.05).from(15)
+	tween.tween_property(sprite, "scale", Vector2.ONE * 2, 0.5).from(Vector2(1.6, 1.6))
+	tween.tween_property(sprite, "rotation", 0.0, 0.5).from(deg_to_rad(randf_range(-15, 15)))
+	await tween.finished
+	recovering = false
+	

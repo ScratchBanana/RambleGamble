@@ -1,0 +1,67 @@
+extends CanvasLayer
+
+signal proceed
+
+@onready var speaker_name: Label = $Control/MarginContainer/VBoxContainer/speaker_name
+@onready var dialogue_label: RichTextLabel = $Control/MarginContainer/VBoxContainer/dialogue_label
+
+var can_proceed: bool = false
+var can_skip: bool = false
+var skip: bool = false
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	speaker_name.text = ""
+	dialogue_label.text = ""
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if (Input.is_action_just_pressed("attack")):
+		if (!can_proceed and can_skip):
+			skip = true
+		elif (can_proceed):
+			emit_signal("proceed")
+
+func open_dialogue(n: String, lines: Array[String]):
+	#--- initial setup + animation ---#
+	MessageBus.emit_signal("pause_for_dialogue", true)
+	speaker_name.text = n
+	can_proceed = false
+	can_skip = false
+	var tween: Tween = get_tree().create_tween().set_parallel(true)
+	tween.tween_property(speaker_name, "visible_characters", n.length(), 0.5).from(0)
+	tween.tween_property(speaker_name, "modulate:a", 1, 0.5).from(0)
+	await tween.finished
+	
+	tween.kill()
+	await get_tree().create_timer(1.0).timeout
+	
+	#--- actual speaking ---#
+	can_skip = true
+	for i in range(lines.size()):
+		dialogue_label.visible_characters = 0
+		dialogue_label.text = lines[i]
+		can_proceed = false
+		for c in lines[i]:
+			if (skip):
+				dialogue_label.visible_characters = lines[i].length()
+				continue
+			dialogue_label.visible_characters += 1
+			await get_tree().create_timer(0.03).timeout
+		await get_tree().create_timer(0.1).timeout
+		skip = false
+		can_proceed = true
+		await proceed
+	
+	close_dialogue(lines[lines.size() - 1].length())
+
+func close_dialogue(line_length: int):
+	var tween: Tween = get_tree().create_tween().set_parallel(true)
+	tween.tween_property(speaker_name, "visible_characters", 0, 0.5).from(speaker_name.text.length())
+	tween.tween_property(dialogue_label, "visible_characters", 0, 0.5).from(line_length)
+	tween.tween_property(speaker_name, "modulate:a", 0, 0.5).from(1)
+	await tween.finished
+	tween.kill()
+	speaker_name.text = ""
+	dialogue_label.text = ""
+	speaker_name.modulate.a = 0
+	MessageBus.emit_signal("pause_for_dialogue", false)
